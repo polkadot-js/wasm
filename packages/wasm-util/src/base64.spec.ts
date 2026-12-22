@@ -43,4 +43,10 @@ describe('base64Decode', (): void => {
       ).toEqual(output);
     });
   }
+
+  it('does not read past end of input when output buffer is larger than decoded data', (): void => {
+    const out = new Uint8Array([99, 99, 99]);
+
+    expect(base64Decode('AQ==', out)).toEqual(new Uint8Array([1, 99, 99]));
+  });
 });
