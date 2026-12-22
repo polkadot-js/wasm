@@ -29,9 +29,15 @@ export function base64Decode (data: string, out: Uint8Array): Uint8Array {
   let bits = 0;
   let pos = -1;
 
-  for (let i = 0, last = out.length - 1; pos !== last; i++) {
+  for (let i = 0, len = data.length, last = out.length - 1; i < len && pos !== last; i++) {
+    const code = data.charCodeAt(i);
+
+    if (code === 61) { // '=' padding
+      break;
+    }
+
     // each character represents 6 bits
-    byte = (byte << 6) | map[data.charCodeAt(i)];
+    byte = (byte << 6) | map[code];
 
     // each byte needs to contain 8 bits
     if ((bits += 6) >= 8) {
